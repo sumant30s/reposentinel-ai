@@ -1,22 +1,22 @@
 # RepoSentinel AI
 
-**AI-Assisted Source Code Security & Vulnerability Analysis Platform**
+Review code findings, dependency advisories and remediation notes in one workspace. A **FastAPI** service accepts a request, a background worker processes it and a **React + TypeScript** dashboard shows what needs review. SQLAlchemy stores scan history in SQLite or PostgreSQL.
 
-A working, single-owner security review application built with **FastAPI, React, TypeScript, SQLAlchemy, SQLite/PostgreSQL and real security analyzers**. Upload an authorized source ZIP, scan an allowlisted public GitHub repository, or inspect a local directory with the CLI. Review potential findings, dependency advisories, explanations and exportable reports.
+[Quick walkthrough](REVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [API reference](docs/API_REFERENCE.md) · [Sample report](docs/evidence/sample.sarif) · [Test results](docs/TESTING.md)
 
-**Live free demo:** [reposentinel-ai-demo.onrender.com](https://reposentinel-ai-demo.onrender.com/). The owner retrieves `RS_API_TOKEN` from the [Render service dashboard](https://dashboard.render.com/web/srv-dbkoq9m7bikc73fg65qg) → Environment and enters it on the login screen. The service sleeps when idle and its local scan history resets on restarts; download reports you want to keep. [Deployment evidence and access instructions](docs/RENDER_FREE_DEMO.md).
+## Explore the project
+
+Use the public sample report above to review the output without signing in. For a hands-on demo, follow the Docker instructions below and choose **Run demo scan**. The [hosted workspace](https://reposentinel-ai-demo.onrender.com/) requires owner authentication. Its temporary scan history resets on restarts.
 
 > A clean scan is not proof of security. Results are review candidates. This is a portfolio/educational tool, not a certified medical-device security product or a public multi-tenant scanning service.
 
-## Start here
+## Verification and deployment
 
-- [Beginner interview guide](docs/INTERVIEW_GUIDE.md): architecture, concepts, five real functions explained line by line, demonstrations, 25 technical questions and 10 follow-ups.
-- [Scenario questions](docs/SCENARIO_QUESTIONS.md): 15 practical scenarios with answers.
 - [Verified results](docs/TESTING.md) and [raw evidence](docs/evidence/).
 - [Deployment instructions](docs/DEPLOYMENT.md), [security design](docs/SECURITY_DESIGN.md) and [limitations](docs/PROJECT_LIMITATIONS.md).
 - [Free Render interview demo](docs/RENDER_FREE_DEMO.md): temporary SQLite storage, owner-token access and no paid database or disk.
 
-This implementation was generated and tested with an AI coding assistant. Do not describe it as independently handwritten experience. Use the guide to learn, reproduce, modify and explain it honestly.
+This educational project was generated and tested with an AI coding assistant. The linked test records describe what was verified and which checks still depend on local configuration.
 
 ## What works
 
@@ -174,7 +174,7 @@ python scripts/validate_sarif.py docs/evidence/sample.sarif
 
 The Python coverage gate is 80% across application modules, including untested supervisor entrypoints; no low-coverage modules are hidden. `check_secrets.py` checks tracked production files, so run it after `git add` when verifying a new checkout.
 
-**Known dependency advisories:** Semgrep 1.183.0 pins `mcp==1.29.0` and an OpenTelemetry family containing five reported advisories. They remain in the raw audit. Version-specific reachability assessments in `security/advisory-exceptions.json` expire on **2026-12-02**. The gate fails on any other or expired advisory. Do not call the dependency audit clean. See [the detailed decision](docs/SECURITY_DESIGN.md#dependency-advisory-decisions).
+**Dependency review required.** The [23 December CI audit](https://github.com/sumant30s/reposentinel-ai/actions/runs/51305180319) reported 39 advisories across four installed packages. The prior exceptions expired on 2 December 2026. The checks block release until the dependencies are updated or findings are individually reviewed. See [the earlier assessment](docs/SECURITY_DESIGN.md#dependency-advisory-decisions) and [current CI runs](https://github.com/sumant30s/reposentinel-ai/actions).
 
 ## Deployment and screenshots
 
@@ -183,6 +183,11 @@ The GitHub workflow performs tests, analysis, dependency/secret gates, SARIF val
 The free Render deployment is live. Browser inspection verified its actual login screen and temporary-storage notice; the authenticated API scan/report flow was checked separately over public HTTPS. Dashboard interaction in a signed-in browser and native Windows execution remain unverified. The earlier managed-preview attempt failed before this successful public login-screen verification. See [Deployment](docs/DEPLOYMENT.md) for the separate paid persistent-hosting option.
 
 ![Verified live Render login screen](docs/evidence/render-login.jpg)
+
+## Learning resources
+
+- [Beginner interview guide](docs/INTERVIEW_GUIDE.md): architecture, concepts, five real functions explained line by line, demonstrations, 25 technical questions and 10 follow-ups.
+- [Scenario questions](docs/SCENARIO_QUESTIONS.md): 15 practical scenarios with answers.
 
 ## Project map
 
