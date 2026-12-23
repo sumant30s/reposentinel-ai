@@ -174,7 +174,7 @@ python scripts/validate_sarif.py docs/evidence/sample.sarif
 
 The Python coverage gate is 80% across application modules, including untested supervisor entrypoints; no low-coverage modules are hidden. `check_secrets.py` checks tracked production files, so run it after `git add` when verifying a new checkout.
 
-**Known dependency advisories:** Semgrep 1.183.0 pins `mcp==1.29.0` and an OpenTelemetry family containing five reported advisories. They remain in the raw audit. Version-specific reachability assessments in `security/advisory-exceptions.json` expire on **2026-12-02**. The gate fails on any other or expired advisory. Do not call the dependency audit clean. See [the detailed decision](docs/SECURITY_DESIGN.md#dependency-advisory-decisions).
+**Dependency review required.** The [23 December CI audit](https://github.com/sumant30s/reposentinel-ai/actions/runs/51305180319) reported 39 advisories across four installed packages. The prior exceptions expired on 2 December 2026. The checks block release until the dependencies are updated or findings are individually reviewed. See [the earlier assessment](docs/SECURITY_DESIGN.md#dependency-advisory-decisions) and [current CI runs](https://github.com/sumant30s/reposentinel-ai/actions).
 
 ## Deployment and screenshots
 
